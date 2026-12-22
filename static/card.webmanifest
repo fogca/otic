@@ -1,0 +1,15 @@
+{
+	"name": "Takumi Isobe — Card",
+	"short_name": "Card",
+	"description": "Digital business card",
+	"start_url": "/card",
+	"scope": "/card",
+	"display": "standalone",
+	"orientation": "any",
+	"theme_color": "#dddddd",
+	"background_color": "#dddddd",
+	"icons": [
+		{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+		{ "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+	]
+}

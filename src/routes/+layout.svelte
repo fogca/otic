@@ -40,7 +40,7 @@
 	// Teaser is a standalone pre-launch placeholder — none of the real
 	// site's chrome (nav, footer, lang toggle, corner wordmark) should show;
 	// it's meant to reveal nothing about the site underneath.
-	const isTeaser = $derived(page.url.pathname === '/teaser');
+	const isTeaser = $derived(page.url.pathname === '/teaser' || page.url.pathname === '/card');
 
 	// Canonical + social card. Emitted ONLY here, never per-page: two
 	// <svelte:head> blocks both setting og:title would ship duplicate tags
@@ -488,7 +488,7 @@
 	     manifest link on first paint, present once the client-side import
 	     resolves. Harmless: nothing reads the manifest before a user
 	     actually tries to install the page. -->
-	{@html webManifestLink}
+	{#if page.url.pathname !== '/card'}{@html webManifestLink}{/if}
 	<title>TAKUMIISOBE.com</title>
 	<!-- FONTPLUS (Tazugane) and TypeSquare (石井ゴシック) loaders live in
 	     app.html <head>: each loads once and survives SPA navigation, and is

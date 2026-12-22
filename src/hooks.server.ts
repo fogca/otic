@@ -19,7 +19,8 @@ const STATIC_FILES = new Set([
 	'/robots.txt',
 	'/OGP.png',
 	'/icon-192.png',
-	'/icon-512.png'
+	'/icon-512.png',
+	'/card.webmanifest'
 ]);
 
 // Preview bypass: visit once with ?preview=<PREVIEW_TOKEN> and the gate stays
@@ -44,7 +45,9 @@ export const handle: Handle = async ({ event, resolve }) => {
 	const hasPreviewBypass =
 		event.cookies.get(PREVIEW_COOKIE) === PREVIEW_TOKEN || searchParams.get('preview') === PREVIEW_TOKEN;
 
-	const isTeaser = pathname === '/teaser';
+	// /card is the public digital business card (NFC / QR / home-screen
+	// shortcut target), deliberately outside the pre-launch gate.
+	const isTeaser = pathname === '/teaser' || pathname === '/card';
 	const isStaticAsset =
 		STATIC_PREFIXES.some((prefix) => pathname.startsWith(prefix)) || STATIC_FILES.has(pathname);
 
