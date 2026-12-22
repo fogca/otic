@@ -97,7 +97,7 @@
 	<meta name="mobile-web-app-capable" content="yes" />
 	<meta name="apple-mobile-web-app-title" content="Card" />
 	<meta name="apple-mobile-web-app-status-bar-style" content="default" />
-	<meta name="theme-color" content="#dddddd" />
+	<meta name="theme-color" content="#ffffff" />
 	<link rel="apple-touch-icon" href="/icon-512.png" />
 </svelte:head>
 
@@ -131,7 +131,7 @@
 <style>
 	:global(html:has(.Card)),
 	:global(html:has(.Card) body) {
-		background: #ddd;
+		background: #fff;
 		overscroll-behavior: none;
 	}
 
@@ -141,7 +141,7 @@
 		display: grid;
 		place-items: center;
 		overflow: hidden;
-		background: #ddd;
+		background: #fff;
 		-webkit-user-select: none;
 		user-select: none;
 		-webkit-touch-callout: none;
